@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="script.js"></script>
+    <title>Шахта - Кликер</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем более современный шрифт для красоты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Контейнер игры, который занимает ровно весь экран -->
+    <div class="game-container">
+        <!-- Заголовок игры -->
+        <h1 class="game-title">⛏️ Глубокая Шахта ⛏️</h1>
+
+        <!-- Секция ресурсов -->
+        <div class="resources-panel">
+            <div class="resource-card resource-iron">
+                <img src="images/железо.png" alt="Железо">
+                <span class="resource-value" id="iron_count">0</span>
+                <span class="resource-label">Железо</span>
+            </div>
+            <div class="resource-card resource-gold">
+                <img src="images/золото.png" alt="Золото">
+                <span class="resource-value" id="gold_count">0</span>
+                <span class="resource-label">Золото</span>
+            </div>
+            <div class="resource-card resource-diamond">
+                <img src="images/алмазы.png" alt="Алмазы">
+                <span class="resource-value" id="diamond_count">0</span>
+                <span class="resource-label">Алмазы</span>
+            </div>
+            <div class="resource-card resource-money">
+                <img src="images/деньги.png" alt="Деньги">
+                <span class="resource-value" id="money_count">0</span>
+                <span class="resource-label">💰 Монеты</span>
+            </div>
+        </div>
+
+        <!-- Секция шахт (основной игровой процесс) -->
+        <div class="mines-section">
+            <!-- Железная шахта -->
+            <div class="mine-card">
+                <div class="mine-header">
+                    <span>🪨 Железный рудник</span>
+                    <span class="mine-level" id="iron_cave_level">1</span>
+                </div>
+                <div class="mine-controls">
+                    <button class="mine-click-btn" onclick="ironCaveClick()">
+                        <img src="images/шахтёр.jpg" alt="Копать">
+                    </button>
+                    <img class="mine-image" src="images/шахта-железо.jpeg" alt="Шахта железа">
+                    <div class="mine-actions">
+                        <button class="upgrade-btn" onclick="ironCaveUpgrade()" id="button_upgrade_iron">
+                            Улучшить<br><small>100 денег</small>
+                        </button>
+                        <button class="sell-btn" onclick="ironToMoney()">
+                            Продать<br><small>10 ж. → 100💰</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Золотая шахта -->
+            <div class="mine-card">
+                <div class="mine-header">
+                    <span>✨ Золотая жила</span>
+                    <span class="mine-level" id="gold_cave_level">0.5</span>
+                </div>
+                <div class="mine-controls">
+                    <button class="mine-click-btn" onclick="goldCaveClick()">
+                        <img src="images/закрыто.jpeg" alt="Копать" id="gold_cave_image">
+                    </button>
+                    <img class="mine-image" src="images/шахта-золото.jpeg" alt="Шахта золота">
+                    <div class="mine-actions">
+                        <button class="upgrade-btn" onclick="goldCaveUpgrade()" id="button_upgrade_gold">
+                            Открыть<br><small>500 железа</small>
+                        </button>
+                        <button class="sell-btn" onclick="goldToMoney()">
+                            Продать<br><small>10 з. → 500💰</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Алмазная шахта -->
+            <div class="mine-card">
+                <div class="mine-header">
+                    <span>💎 Алмазная пещера</span>
+                    <span class="mine-level" id="diamond_cave_level">0.1</span>
+                </div>
+                <div class="mine-controls">
+                    <button class="mine-click-btn" onclick="diamondCaveClick()">
+                        <img src="images/закрыто.jpeg" alt="Копать" id="diamond_cave_image">
+                    </button>
+                    <img class="mine-image" src="images/шахта-алмаз.jpeg" alt="Шахта алмазов">
+                    <div class="mine-actions">
+                        <button class="upgrade-btn" onclick="diamondCaveUpgrade()" id="button_upgrade_diamond">
+                            Открыть<br><small>2000 ж., 500 з.</small>
+                        </button>
+                        <button class="sell-btn" onclick="diamondToMoney()">
+                            Продать<br><small>10 а. → 10000💰</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Подключаем JS в конце, чтобы DOM точно загрузился -->
+    <script src="script.js"></script>
+</body>
+</html>
